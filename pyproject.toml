@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vqcc-phase-trigger"
+version = "0.1.0"
+description = "Renormalization-Group & CMS-Trigger-inspired verifiable quantum circuit compiler suite for Google Quantum AI VQCC"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Brando Marzio Sabatini" }]
+requires-python = ">=3.11"
+dependencies = [
+    "kickmix>=1.0.0",
+    "numpy>=1.26",
+    "scipy>=1.11",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

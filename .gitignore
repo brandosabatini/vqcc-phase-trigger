@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+artifacts/*.kmb
+artifacts/*.kmx
+artifacts/*.zip
+artifacts/*.json
+artifacts/submission_staged/
+artifacts/dfthcsos_demo/
+data/
+.DS_Store

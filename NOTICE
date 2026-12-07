@@ -1,0 +1,11 @@
+vqcc-phase-trigger
+Copyright 2026 Brando Marzio Sabatini (brandosabatini)
+
+This product is an original, from-source verifiable quantum circuit compiler suite
+created for the Google Quantum AI - Verifiable Quantum Circuit Compilation (VQCC)
+competition (2026–2027), licensed under the Apache License, Version 2.0.
+
+Built on the open-source `kickmix` simulator from Google Quantum AI's Qualtran
+library (Apache 2.0) and inspired by physics/DAQ systems engineering principles
+(Wilsonian Renormalization Group, CERN CMS L1/HLT two-level triggers, gauge-field
+proximal optimization, and morphogenetic spanning trees).
