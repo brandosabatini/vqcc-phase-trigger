@@ -55,7 +55,7 @@ def validate_submission_dir(sub_dir: str | Path) -> dict[str, Any]:
         errors.append(f"Expected exactly one of invsqrt.kmb/invsqrt.kmx, found {len(inv_files)}")
     else:
         p = inv_files[0]
-        c = km.Circuit.from_file(str(p))
+        c = km.Circuit.from_file(str(p), format=p.suffix.lstrip("."))
         manifest["files"][p.name] = {
             "sha256": sha256_file(p),
             "bytes": p.stat().st_size,
@@ -68,7 +68,7 @@ def validate_submission_dir(sub_dir: str | Path) -> dict[str, Any]:
         errors.append(f"Expected exactly one of dqi.kmb/dqi.kmx, found {len(dqi_files)}")
     else:
         p = dqi_files[0]
-        c = km.Circuit.from_file(str(p))
+        c = km.Circuit.from_file(str(p), format=p.suffix.lstrip("."))
         manifest["files"][p.name] = {
             "sha256": sha256_file(p),
             "bytes": p.stat().st_size,
@@ -104,7 +104,7 @@ def validate_submission_dir(sub_dir: str | Path) -> dict[str, Any]:
                 continue
             idx = int(m.group(1))
             angle_indices.append(idx)
-            c = km.Circuit.from_file(str(entry))
+            c = km.Circuit.from_file(str(entry), format=entry.suffix.lstrip("."))
             if c.num_qubits > DFTHCSOS_MAX_LOADER_QUBITS:
                 errors.append(
                     f"dfthcsos/{entry.name} exceeds {DFTHCSOS_MAX_LOADER_QUBITS} qubits ({c.num_qubits})"

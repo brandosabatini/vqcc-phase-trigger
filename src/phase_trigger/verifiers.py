@@ -70,7 +70,7 @@ def circuit_sha256(circuit_or_path: km.Circuit | str | Path) -> str:
         with tempfile.NamedTemporaryFile(suffix=".kmb", delete=False) as tf:
             tmp_path = tf.name
         try:
-            circuit_or_path.to_file(tmp_path)
+            circuit_or_path.to_file(tmp_path, format="kmb")
             data = Path(tmp_path).read_bytes()
         finally:
             if os.path.exists(tmp_path):

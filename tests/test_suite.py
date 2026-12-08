@@ -151,8 +151,8 @@ class TestDfthcsosAndPackaging(unittest.TestCase):
             q = cb.create_quantum_register(4, "x")
             cb.z(q[0])
             c_small = cb.finish_circuit()
-            c_small.to_file(str(tmp / "invsqrt.kmb"))
-            c_small.to_file(str(tmp / "dqi.kmb"))
+            c_small.to_file(str(tmp / "invsqrt.kmb"), format="kmb")
+            c_small.to_file(str(tmp / "dqi.kmb"), format="kmb")
 
             manifest = package_submission_zip(tmp, tmp / "sub.zip")
             self.assertTrue(manifest["valid"])

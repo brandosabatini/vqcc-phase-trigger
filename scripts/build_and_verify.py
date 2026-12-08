@@ -96,7 +96,7 @@ def main() -> int:
     inv_cfg = InvSqrtConfig()
     inv_circ, inv_tables = build_invsqrt_circuit(inv_cfg)
     inv_path = stage / "invsqrt.kmb"
-    inv_circ.to_file(str(inv_path))
+    inv_circ.to_file(str(inv_path), format="kmb")
     print(
         f"Built invsqrt.kmb in {time.time() - t0:.2f}s | Q={inv_circ.num_qubits} | "
         f"ops={inv_circ.operation_statistics().num_instructions:,}",
@@ -133,7 +133,7 @@ def main() -> int:
     else:
         t0 = time.time()
         dqi_circ = build_dqi_circuit(dqi_cfg)
-        dqi_circ.to_file(str(dqi_path))
+        dqi_circ.to_file(str(dqi_path), format="kmb")
         st = dqi_circ.operation_statistics()
         print(
             f"Built dqi.kmb in {time.time() - t0:.2f}s | Q={dqi_circ.num_qubits} | "

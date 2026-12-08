@@ -448,7 +448,7 @@ def run_synthetic_dfthcsos_demo(
         )
         ok = verify_angle_loader_circuit(circ, tbl)
         assert ok, f"angle_k_{k_idx} failed exhaustive kickmix verification!"
-        circ.to_file(str(out_path / f"angle_k_{k_idx}.kmb"))
+        circ.to_file(str(out_path / f"angle_k_{k_idx}.kmb"), format="kmb")
         loader_metas.append(meta)
 
     # 4. Write contract-compliant submission.npz (all 6 required keys)
